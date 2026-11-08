@@ -402,6 +402,8 @@ if SERVER then
 
 	hook.Remove("PlayerSpawnedSENT", "ent_swarmer")
 	hook.Add("PlayerSpawnedSENT", "ent_swarmer", function(ply, ent)
-		ent:SetDefaults()
+		if ent:GetClass() == "ent_swarmer" then
+			ent:SetDefaults()
+		end
 	end)
 end
