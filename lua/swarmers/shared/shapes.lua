@@ -27,7 +27,7 @@ end
 ---@param shapeEntity ent_swarmer
 ---@return Vector?
 function shapes.iterate(shapeType, index, shapeEntity)
-	return shapes.shapeIterators[shapeType](index, shapeEntity)
+	return shapes.shapeIterators[shapeType] and shapes.shapeIterators[shapeType](index, shapeEntity) or vector_origin
 end
 
 return shapes
